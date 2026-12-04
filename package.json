@@ -18,6 +18,7 @@
   "sideEffects": ["**/*.css"],
   "scripts": {
     "build": "tsc",
+    "demo": "npm run build && esbuild examples/reading-log/main.jsx --bundle --jsx=automatic --outfile=examples/reading-log/dist/app.js --servedir=examples/reading-log --serve=127.0.0.1:4417",
     "test": "npm run build && node --test",
     "prepack": "npm run build"
   },
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
+    "esbuild": "^0.28.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": "~5.9.0"

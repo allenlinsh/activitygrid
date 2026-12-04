@@ -2,6 +2,19 @@
 
 A GitHub-style activity calendar for React. Each square represents a day. Its color shows how much happened. Hover or focus a day to see its count.
 
+![Reading log with six months of activity and two papers listed for June 24.](examples/reading-log/preview.jpg)
+
+Select a day in the [reading log example](examples/reading-log/main.jsx) to see its papers. Run it from the repo root.
+
+```sh
+npm ci
+npm run demo
+```
+
+Open [localhost:4417](http://localhost:4417).
+
+## Usage
+
 ```tsx
 import { ActivityGrid } from 'activitygrid';
 import 'activitygrid/style.css';

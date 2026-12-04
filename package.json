@@ -1,0 +1,33 @@
+{
+  "name": "activitygrid",
+  "version": "0.1.0",
+  "description": "A GitHub-style activity calendar for React.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/allenlinsh/activitygrid.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./src/style.css"
+  },
+  "files": ["dist", "src/style.css"],
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "~5.9.0"
+  }
+}

@@ -25,7 +25,7 @@ export function ActivityGrid({
   const root = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const [cursor, setCursor] = useState<number | null>(null);
-  const [tip, setTip] = useState<{ day: ActivityDay; x: number; y: number } | null>(null);
+  const [tip, setTip] = useState<{ day: ActivityDay; x: number; y: number; roomRight: number } | null>(null);
   const active = Math.min(cursor ?? days.length - 1, days.length - 1);
 
   useEffect(() => {
@@ -38,7 +38,8 @@ export function ActivityGrid({
     if (!root.current) return;
     const cell = button.getBoundingClientRect();
     const box = root.current.getBoundingClientRect();
-    setTip({ day, x: cell.left - box.left + cell.width / 2, y: cell.top - box.top });
+    const x = cell.left - box.left + cell.width / 2;
+    setTip({ day, x, y: cell.top - box.top, roomRight: box.width - x });
   }
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -89,7 +90,9 @@ export function ActivityGrid({
       More
     </div>
     {tip && <div className="ag-tip" aria-hidden="true" style={{
-      left: 'clamp(0px, calc(' + tip.x + 'px - 6rem), 100% - min(100%, 12rem))', top: tip.y,
+      left: tip.x,
+      top: tip.y,
+      transform: `translateX(clamp(${-tip.x}px, -50%, calc(${tip.roomRight}px - 100%)))`,
     }}>{formatDay(tip.day)}</div>}
   </div>;
 }

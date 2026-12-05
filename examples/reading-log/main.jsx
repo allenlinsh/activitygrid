@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ActivityGrid } from 'activitygrid';
-import 'activitygrid/style.css';
+import { ActivityGrid } from '@alnln222/activitygrid';
+import '@alnln222/activitygrid/style.css';
 import './style.css';
 import { papers } from './papers.js';
 

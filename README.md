@@ -34,5 +34,3 @@ Pass daily counts using `YYYY-MM-DD` dates. Missing days count as zero. Multiple
 Pass five CSS colors in `colors` to customize the scale. The first represents zero. The other four divide the range up to the largest visible count into equal intervals.
 
 The grid scrolls horizontally on narrow screens, starting at the most recent date. Tab into it and use the arrow keys to move by day or week. Home and End jump to the first and last dates. Enter, Space, and tap select a day.
-
-Requires React 18 or 19. To try it before the npm release, clone the repo, run `npm ci` and `npm pack`, then install the resulting archive in your app. Run `npm test` to compile the TypeScript and test the calendar.

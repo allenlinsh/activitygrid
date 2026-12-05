@@ -25,6 +25,7 @@ export function ActivityGrid({
   const root = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const [cursor, setCursor] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [tip, setTip] = useState<{ day: ActivityDay; x: number; y: number; roomRight: number } | null>(null);
   const active = Math.min(cursor ?? days.length - 1, days.length - 1);
 
@@ -77,11 +78,16 @@ export function ActivityGrid({
           style={index === 0 ? { gridRowStart: offset + 1 } : undefined}
           tabIndex={active === index ? 0 : -1}
           aria-label={formatDay(day)}
+          aria-pressed={selectedDate === day.date}
           onPointerEnter={e => { if (e.pointerType !== 'touch') describe(e.currentTarget, day); }}
           onFocus={e => { setCursor(index); describe(e.currentTarget, day); }}
           onBlur={() => setTip(null)}
           onKeyDown={e => navigate(e, index)}
-          onClick={e => { describe(e.currentTarget, day); onDayClick?.(day); }}
+          onClick={e => {
+            setSelectedDate(day.date);
+            describe(e.currentTarget, day);
+            onDayClick?.(day);
+          }}
         />)}
       </div>
     </div>

@@ -38,7 +38,8 @@
 .activitygrid [data-level="2"] { background-color: var(--ag-color-2); }
 .activitygrid [data-level="3"] { background-color: var(--ag-color-3); }
 .activitygrid [data-level="4"] { background-color: var(--ag-color-4); }
-.activitygrid .ag-days button:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+.activitygrid .ag-days button:focus-visible { outline: 2px dashed currentColor; outline-offset: 0; }
+.activitygrid .ag-days button[aria-pressed="true"] { outline: 2px solid #111; outline-offset: 0; }
 .activitygrid .ag-legend { grid-column: 2; display: flex; justify-content: flex-end; align-items: center; gap: var(--ag-gap); }
 .activitygrid .ag-tip {
   position: absolute; z-index: 1; width: max-content; max-width: min(100%, 12rem); box-sizing: border-box;

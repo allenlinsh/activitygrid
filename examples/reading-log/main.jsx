@@ -14,7 +14,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
 const formatDate = date => dateLabel.format(new Date(date + 'T00:00:00Z'));
 
 function ReadingLog() {
-  const [selectedDate, setSelectedDate] = useState('2025-06-24');
+  const [selectedDate, setSelectedDate] = useState(null);
   const entries = sessions.filter(session => session.date === selectedDate);
 
   return <>
@@ -30,14 +30,16 @@ function ReadingLog() {
       }
       onDayClick={({ date }) => setSelectedDate(date)}
     />
-    <section className="entries" aria-live="polite" aria-atomic="true">
-      <h2><time dateTime={selectedDate}>{formatDate(selectedDate)}</time></h2>
-      {entries.length ? <ul>
-        {entries.map(({ paper }) => <li key={paper.url}>
-          <a href={paper.url}>{paper.title}</a>
-        </li>)}
-      </ul> : <p>No papers logged.</p>}
-    </section>
+    <div aria-live="polite" aria-atomic="true">
+      {selectedDate && <section className="entries">
+        <h2><time dateTime={selectedDate}>{formatDate(selectedDate)}</time></h2>
+        {entries.length ? <ul>
+          {entries.map(({ paper }) => <li key={paper.url}>
+            <a href={paper.url}>{paper.title}</a>
+          </li>)}
+        </ul> : <p>No papers logged.</p>}
+      </section>}
+    </div>
   </>;
 }
 

@@ -2,7 +2,7 @@
 
 A GitHub-style activity calendar for React. Each square represents a day. Its color shows how much happened. Hover or focus a day to see its count.
 
-![Reading log with six months of activity and two papers listed for June 24.](examples/reading-log/preview.jpg)
+<img src="examples/reading-log/preview.gif" width="480" alt="A six-month reading calendar. Hovering shows a day's paper count. Selecting a day lists its papers below the grid.">
 
 Select a day in the [reading log example](examples/reading-log/main.jsx) to see its papers. Run it from the repo root.
 
